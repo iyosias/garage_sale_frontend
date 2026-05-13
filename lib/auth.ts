@@ -1,9 +1,9 @@
-import NextAuth from "next-auth";
-import { PrismaAdapter } from "@auth/prisma-adapter";
-import prisma from "@/lib/prisma";
-import GitHub from "next-auth/providers/github";
+"use server";
+import { signIn, signOut } from "@/auth";
 
-export const { handlers, auth, signIn, signOut } = NextAuth({
-  adapter: PrismaAdapter(prisma),
-  providers: [GitHub],
-});
+export const login = async () => {
+  await signIn("github", { redirectTo: "/" });
+};
+export const logout = async () => {
+  await signOut({ redirectTo: "/auth/signin" });
+};

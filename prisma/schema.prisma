@@ -73,6 +73,7 @@ model Product {
   description String? @db.Text
   category  String?
   price     Float?
+  image     String?
 
   postedAt DateTime @default(now())
   postedBy User @relation("PostedProducts", fields: [postedById], references: [id])
